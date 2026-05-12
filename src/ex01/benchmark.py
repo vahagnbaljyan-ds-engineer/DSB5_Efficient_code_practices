@@ -12,6 +12,12 @@ def get_gmails_loop(emails):
 def get_gmails_comprehension(emails):
     return [email for email in emails if email.endswith('@gmail.com')]
 
+def is_gmail(email):
+    return email if email.endswith('@gmail.com') else ''
+
+def get_gmails_map(emails):
+    return list(filter(None, map(is_gmail, emails)))
+
 def main():
     
     emails = ['john@gmail.com', 'james@gmail.com', 'alice@yahoo.com', 'anna@live.com', 'philipp@gmail.com']
@@ -19,17 +25,20 @@ def main():
     
     time_loop = timeit.timeit(lambda: get_gmails_loop(emails_multiplied), globals=globals(), number=900000)
     time_comp = timeit.timeit(lambda: get_gmails_comprehension(emails_multiplied), globals=globals(), number=900000)
+    time_map = timeit.timeit(lambda: get_gmails_map(emails_multiplied), globals=globals(), number=900000)
 
-    if time_comp <= time_loop:
+    if time_loop <= time_comp and time_loop <= time_map:
+        print("it is better to use a loop")
+    elif time_comp <= time_loop and time_comp <= time_map:
         print("it is better to use a list comprehension")
     else:
-        print("it is better to use a loop")
+        print("it is better to use a map")
 
-    times = [time_loop, time_comp]
+    times = [time_loop, time_comp, time_map]
     times.sort()
-    print(f"{times[0]} vs {times[1]}")
+    print(f"{times[0]} vs {times[1]} vs {times[2]}")
 
 if __name__ == '__main__':
     main()
 
-# ./ex00/benchmark.py
+# ./ex01/benchmark.py
