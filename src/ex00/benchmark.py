@@ -29,6 +29,9 @@ def main():
     times.sort()
     print(f"{times[0]} vs {times[1]}")
 
+    # print(get_gmails_loop(emails))
+    # print(get_gmails_comprehension(emails))
+
 if __name__ == '__main__':
     main()
 
