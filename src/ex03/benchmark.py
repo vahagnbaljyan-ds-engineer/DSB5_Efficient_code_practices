@@ -1,57 +1,44 @@
 #!/usr/bin/env python3
 
-import timeit
 import sys
-from functools
-import reduce
+import timeit
+from functools import reduce
 
-def get_email_loop(emails):
-    result = []
-    for email in emails:
-        if email.endswith('@gmail.com'):
-            result.append(email)
-    return result
+def sum_squares_loop(n):
+    total = 0
+    for i in range(1, n + 1):
+        total += i * i
+    return total
 
-def get_email_comprehension(emails):
-    return [email for email in emails if email.endswith('@gmail.com')]
-
-def get_email_map(emails):
-    return list(map(lambda email: email if email.endswith('@gmail.com') else None, emails))
-
-def get_email_filter(emails):
-    return list(filter(lambda email: email.endswith('@gmail.com'), emails))
+def sum_squares_reduce(n):
+    return reduce(lambda accum, i: accum + i * i, range(1, n + 1), 0)
 
 def main():
-    if len(sys.argv) != 3:
-        raise Exception('Неверное количество входных данных')
+    if len(sys.argv) != 4:
+        raise Exception("Неверное количество входных данных")
     
     func_name = sys.argv[1]
     number = int(sys.argv[2])
+    n = int(sys.argv[3])
     
     functions = {
-        'loop': get_email_loop,
-        'comprehension': get_email_comprehension,
-        'map': get_email_map,
-        'filter': get_email_filter
+        'loop': sum_squares_loop,
+        'reduce': sum_squares_reduce
     }
     
-    if func_name not in functions:
-        raise Exception('Неверное название функции')
-    
-    emails = ['john@gmail.com', 'james@gmail.com', 'alice@yahoo.com', 'anna@live.com', 'philipp@gmail.com']
-    emails_multiplied = emails * 5
+    # print(sum_squares_loop(n))
+    # print(sum_squares_reduce(n))
 
-    # print(get_email_loop(emails))
-    # print(get_email_comprehension(emails))
-    # print(get_email_filter(emails))
-        
-    time_taken = timeit.timeit(lambda: functions[func_name](emails_multiplied), number=number)
+    if func_name not in functions:
+        raise Exception("Неверное название функции")
+    
+    func = functions[func_name]
+    time_taken = timeit.timeit(lambda: func(n), number=number)
     print(time_taken)
 
 if __name__ == '__main__':
     main()
 
-# ./ex02/benchmark.py loop 90000
-# ./ex02/benchmark.py comprehension 90000
-# ./ex02/benchmark.py map 90000
-# ./ex02/benchmark.py filter 90000
+# ./ex03/benchmark.py loop 90000 5
+# ./ex03/benchmark.py reduce 90000 5 
+# ./ex03/benchmark.py unknown 90000 5
