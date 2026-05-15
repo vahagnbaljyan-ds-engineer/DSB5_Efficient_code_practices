@@ -17,7 +17,7 @@ def get_gmails_map(emails):
 
 def main():
     
-    num = 900000
+    num = 90_000_000
     
     emails = ['john@gmail.com', 'james@gmail.com', 'alice@yahoo.com', 'anna@live.com', 'philipp@gmail.com']
     emails_multiplied = emails * 5

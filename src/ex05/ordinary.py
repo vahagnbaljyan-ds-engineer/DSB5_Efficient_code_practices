@@ -28,3 +28,5 @@ def main():
 
 if __name__ == '__main__':
     main()
+
+# ./ex05/ordinary.py ex05/ml-25m/ratings.csv

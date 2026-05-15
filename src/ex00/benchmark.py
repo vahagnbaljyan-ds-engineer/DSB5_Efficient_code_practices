@@ -13,12 +13,14 @@ def get_gmails_comprehension(emails):
     return [email for email in emails if email.endswith('@gmail.com')]
 
 def main():
+
+    num = 90_000_000
     
     emails = ['john@gmail.com', 'james@gmail.com', 'alice@yahoo.com', 'anna@live.com', 'philipp@gmail.com']
     emails_multiplied = emails * 5
     
-    time_loop = timeit.timeit(lambda: get_gmails_loop(emails_multiplied), globals=globals(), number=900000)
-    time_comp = timeit.timeit(lambda: get_gmails_comprehension(emails_multiplied), globals=globals(), number=900000)
+    time_loop = timeit.timeit(lambda: get_gmails_loop(emails_multiplied), globals=globals(), number=num)
+    time_comp = timeit.timeit(lambda: get_gmails_comprehension(emails_multiplied), globals=globals(), number=num)
 
     if time_comp <= time_loop:
         print("it is better to use a list comprehension")
